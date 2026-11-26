@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Themed-icon silhouette: the ORANGE player, screen and D-pad cut out so the
+     shape still reads as a music player at 24dp. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillType="evenOdd"
+        android:pathData="M48,22h12a8,8 0 0 1 8,8v48a8,8 0 0 1 -8,8H48a8,8 0 0 1 -8,-8V30a8,8 0 0 1 8,-8zM46.5,32.5a2,2 0 0 0 -2,2v18a2,2 0 0 0 2,2h15a2,2 0 0 0 2,-2v-18a2,2 0 0 0 -2,-2zM54,64.5a6.5,6.5 0 1 1 0,13a6.5,6.5 0 0 1 0,-13zM45,69.2a1.9,1.9 0 1 1 0,3.8a1.9,1.9 0 0 1 0,-3.8zM63,69.2a1.9,1.9 0 1 1 0,3.8a1.9,1.9 0 0 1 0,-3.8z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M52.2,68.4l5.2,2.85l-5.2,2.85z" />
+</vector>

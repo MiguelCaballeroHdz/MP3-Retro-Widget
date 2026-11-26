@@ -11,7 +11,10 @@ import android.content.pm.PackageManager
  */
 object LauncherVisibility {
 
-    private const val ALIAS = "com.example.mp3retrowidget.LauncherAlias"
+    /** Derives the alias from the real class package, so renaming the namespace
+     *  (or changing the applicationId) cannot silently break the toggle. */
+    private val ALIAS: String = MainActivity::class.java.name
+        .replace(".MainActivity", ".LauncherAlias")
 
     fun setHidden(context: Context, hidden: Boolean) {
         val manager = context.packageManager
@@ -33,5 +36,15 @@ object LauncherVisibility {
         }
     }
 
-    fun isHidden(context: Context): Boolean = WidgetPrefs.isLauncherHidden(context)
+    /**
+     * Reads the alias itself. The saved preference can lie after a data clear
+     * or a restore, and then the switch would not match the drawer.
+     */
+    fun isHidden(context: Context): Boolean {
+        val state = context.packageManager.getComponentEnabledSetting(
+            ComponentName(context.packageName, ALIAS)
+        )
+        return state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED ||
+            state == PackageManager.COMPONENT_ENABLED_STATE_DISABLED_USER
+    }
 }

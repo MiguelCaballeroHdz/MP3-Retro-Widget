@@ -3,71 +3,108 @@
     <string name="app_name">MP3 Retro Widget</string>
 
     <!-- LCD -->
-    <string name="lcd_no_disc">SIN MÚSICA</string>
+    <string name="lcd_no_disc">INSERT MUSIC</string>
+    <string name="lcd_mp3_retro">MP3 RETRO</string>
     <string name="time_suffix_empty"> / 0:00</string>
+    <string name="lcd_shuffle_on">SHUFFLE</string>
+    <string name="lcd_shuffle_unavailable">SHUFFLE N/A</string>
 
     <!-- Settings -->
-    <string name="settings_title">Ajustes</string>
+    <string name="settings_title">Settings</string>
     <string name="settings_subtitle">MP3 Retro Widget</string>
-    <string name="widget_list_title">Tus widgets</string>
-    <string name="widget_list_empty">Todavía no hay ningún widget en la pantalla.\nMantén presionado el escritorio › Widgets › MP3 Retro Widget.</string>
-    <string name="widget_row_edit">Elegir skin</string>
+    <string name="widget_list_title">Your widgets</string>
+    <string name="widget_list_empty">There are no widgets on the home screen yet.\nLong-press the home screen › Widgets › MP3 Retro Widget.</string>
+    <string name="widget_row_edit">Settings</string>
     <string name="widget_row_name">Widget %1$d · %2$s</string>
-    <string name="add_widget">Añadir widget a la pantalla</string>
-    <string name="add_widget_manual">Mantén presionado el escritorio › Widgets › MP3 Retro Widget.</string>
-    <string name="add_widget_unsupported">Este launcher no permite añadir el widget desde aquí.</string>
+    <string name="add_widget">Add widget to home screen</string>
+    <string name="add_widget_manual">Long-press the home screen › Widgets › MP3 Retro Widget.</string>
+    <string name="add_widget_unsupported">This launcher does not allow adding the widget from here.</string>
 
-    <!-- Skin picker -->
-    <string name="configure_title">Elige tu skin</string>
-    <string name="configure_skin_label">7 estilos verticales 2x4</string>
-    <string name="skin_oval">ORANGE</string>
-    <string name="skin_brick">BRICK · Azul grisáceo, pantalla verde</string>
-    <string name="skin_swivel_white">SWIVEL WHITE · Blanco y naranja</string>
-    <string name="skin_black2008">BLACK 2008 · Negro mate, LCD azul</string>
-    <string name="skin_swivel_orange">SWIVEL NARANJA · Gris y rojo-naranja</string>
-    <string name="skin_slider">SLIDER · Negro brillante, fijo</string>
-    <string name="skin_flip">FLIP · Plateado y negro, abierto</string>
-    <string name="configure_save">Guardar</string>
-    <string name="configure_close">Cerrar</string>
-    <string name="configure_open_settings">Ajustes de la app</string>
+    <!-- Skin names (shown in the launcher's widget picker) -->
+    <string name="widget_orange">ORANGE · 2x4</string>
+    <string name="widget_silver">SILVER OVAL · 4x1</string>
+    <string name="widget_brick">BRICK · 4x2</string>
+    <string name="widget_swivel">SWIVEL · 4x2</string>
+    <string name="widget_black">BLACK 2008 · 4x1</string>
+    <string name="widget_digital">DIGITAL · 4x1</string>
+
+    <!-- Per-skin picker descriptions, so the six entries are tellable apart -->
+    <string name="widget_desc_orange">Vertical retro MP3 player with a translucent orange body.</string>
+    <string name="widget_desc_silver">Silver horizontal retro MP3 player with an oval dial.</string>
+    <string name="widget_desc_brick">Blue horizontal retro MP3 player with green keys.</string>
+    <string name="widget_desc_swivel">Beige horizontal retro MP3 player with a rotating dial.</string>
+    <string name="widget_desc_black">Black horizontal retro MP3 player with silver keys.</string>
+    <string name="widget_desc_digital">Horizontal retro MP3 player with a wide screen.</string>
+
+    <!-- Configure screen -->
+    <string name="configure_title">Customize your widget</string>
+    <string name="configure_skin_label">Skin</string>
+    <string name="configure_save">Save</string>
+    <string name="configure_close">Close</string>
+    <string name="configure_open_settings">App settings</string>
 
     <!-- Photo -->
-    <string name="photo_title">Personalizar</string>
-    <string name="photo_pick">Usar mi foto</string>
-    <string name="photo_none">Elige una foto: se recorta al cuerpo del widget, sin tapar la pantalla ni los botones.</string>
-    <string name="photo_active">Foto aplicada al cuerpo del widget.</string>
-    <string name="photo_clear">Quitar foto</string>
-    <string name="photo_brightness">Brillo</string>
-    <string name="photo_darken">Oscurecer</string>
-    <string name="photo_pick_error">No se pudo abrir esa imagen.</string>
+    <string name="photo_title">Customize</string>
+    <string name="photo_pick">Use my photo</string>
+    <string name="photo_none">Pick a photo: it is cropped to the widget body, without covering the screen or the buttons.</string>
+    <string name="photo_active">Photo applied to the widget body.</string>
+    <string name="photo_clear">Remove photo</string>
+    <string name="photo_brightness">Brightness</string>
+    <string name="photo_darken">Darken</string>
+    <string name="photo_pick_error">Could not open that image.</string>
 
     <!-- Notification access -->
-    <string name="notifications_button">Dar acceso a notificaciones</string>
-    <string name="notifications_granted">Acceso a notificaciones activo: la pantalla mostrará la canción.</string>
-    <string name="notifications_missing">Sin acceso a notificaciones: los botones funcionan, pero la pantalla no verá la canción.</string>
+    <string name="notification_access_title">Notification access</string>
+    <string name="notification_access_why">Android only lets an app read the active music session with this access. It is used to show song, artist and time; chats and emails are not read.</string>
+    <string name="notification_access_open">Review access</string>
+    <string name="notification_access_open_missing">Grant access</string>
+    <string name="notification_access_why_button">Why this access?</string>
+    <string name="notifications_granted">Access active: the screen will show the song.</string>
+    <string name="notifications_missing">No access: the buttons work, but the screen will not see the song.</string>
+
+    <!-- Onboarding / prominent disclosure -->
+    <string name="onboarding_kicker">MP3 RETRO WIDGET</string>
+    <string name="onboarding_title">Turn on notification access</string>
+    <string name="onboarding_state_off">NO ACCESS</string>
+    <string name="onboarding_state_on">ACCESS ACTIVE</string>
+    <string name="onboarding_intro">The widget needs this permission to read which song is playing and its current minute.</string>
+    <string name="onboarding_permission_label">ABOUT THIS PERMISSION</string>
+    <string name="onboarding_disclosure">Android does not allow a widget to query music on its own. Notification access lets us see the active media session: the app that is playing, the song, the artist and the time.\n\nWe do not read the text of your chats, emails or other notifications, and nothing leaves your phone.</string>
+    <string name="onboarding_what_title">WHAT IT DOES</string>
+    <string name="onboarding_what">• Shows the song, artist and time on the widget screen.\n• Keeps play, pause, previous and next in sync with your music app.</string>
+    <string name="onboarding_privacy_title">WHAT IT DOES NOT DO</string>
+    <string name="onboarding_privacy">• It does not read messages, emails or the content of other notifications.\n• It sends nothing to the internet: everything stays on your phone.</string>
+    <string name="onboarding_steps_title">HOW TO ENABLE IT</string>
+    <string name="onboarding_steps">1. Tap “Open settings”.\n2. Find “MP3 Retro Widget” in the list.\n3. Turn on the switch and come back here.</string>
+    <string name="onboarding_open_settings">Open settings</string>
+    <string name="onboarding_skip">Not now</string>
+    <string name="onboarding_granted_title">All set</string>
+    <string name="onboarding_granted_body">Done. The widget can now show the song and control playback.</string>
+    <string name="onboarding_continue">Continue</string>
 
     <!-- Hide from drawer -->
-    <string name="hide_title">Ocultar app del cajón</string>
-    <string name="hide_summary">La app sigue instalada y visible en Ajustes › Aplicaciones.</string>
-    <string name="hide_warning">Para volver a abrir, deja picado el widget y dale en Ajustes.</string>
-    <string name="hide_confirm">Ocultar</string>
-    <string name="hide_cancel">Cancelar</string>
-    <string name="hide_on">Oculta del cajón. Para abrirla: deja picado el widget › Ajustes.</string>
-    <string name="hide_off">Visible en el cajón de apps.</string>
+    <string name="hide_title">Hide app from drawer</string>
+    <string name="hide_summary">The app stays installed and visible in Settings › Apps.</string>
+    <string name="hide_warning">To open it again, long-press the widget and choose Settings.</string>
+    <string name="hide_confirm">Hide</string>
+    <string name="hide_cancel">Cancel</string>
+    <string name="hide_on">Hidden from the drawer. To open it: long-press the widget › Settings.</string>
+    <string name="hide_off">Visible in the app drawer.</string>
 
     <!-- Tutorial -->
-    <string name="tutorial_title">Cómo se usa</string>
-    <string name="tutorial_text">Botón central: Play / Pausa.\nDoble toque al botón central: aleatorio (shuffle).\nBotón izquierdo: canción anterior.\nBotón derecho: canción siguiente.\nToca la pantalla: abre la app de música.</string>
+    <string name="tutorial_title">How to use it</string>
+    <string name="tutorial_text">Center button: Play / Pause.\nDouble-tap the center button: shuffle.\nLeft button: previous song.\nRight button: next song.\nTap the screen: open the music app.</string>
 
     <!-- Crop -->
-    <string name="crop_title">Acomoda tu foto</string>
-    <string name="crop_hint">Pellizca para zoom y arrastra para mover</string>
-    <string name="crop_use">Usar</string>
-    <string name="crop_cancel">Cancelar</string>
+    <string name="crop_title">Frame your photo</string>
+    <string name="crop_hint">Pinch to zoom and drag to move</string>
+    <string name="crop_use">Use</string>
+    <string name="crop_cancel">Cancel</string>
 
     <!-- Widget metadata / accessibility -->
-    <string name="widget_description">Reproductor MP3 retro con 7 estilos verticales.</string>
-    <string name="cd_play_pause">Play / Pausa</string>
-    <string name="cd_prev">Canción anterior</string>
-    <string name="cd_next">Canción siguiente</string>
+    <string name="widget_description">Retro MP3 player: six skins with real buttons.</string>
+    <string name="cd_play_pause">Play / Pause</string>
+    <string name="cd_prev">Previous song</string>
+    <string name="cd_next">Next song</string>
+    <string name="cd_shuffle">Shuffle</string>
 </resources>

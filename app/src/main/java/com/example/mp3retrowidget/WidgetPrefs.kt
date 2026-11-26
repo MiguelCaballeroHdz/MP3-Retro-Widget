@@ -8,20 +8,33 @@ object WidgetPrefs {
     private const val PREFS = "mp3_retro_widget_prefs"
     private const val KEY_SKIN = "skin_"
 
-    // The seven vertical skins.
-    const val SKIN_ORANGE = 0
-    const val SKIN_BRICK = 1
-    const val SKIN_SWIVEL_WHITE = 2
-    const val SKIN_BLACK_2008 = 3
-    const val SKIN_SWIVEL_ORANGE = 4
-    const val SKIN_SLIDER = 5
-    const val SKIN_FLIP = 6
-    const val SKIN_COUNT = 7
+    // The six skins (ids match [Skins]).
+    const val SKIN_ORANGE = Skins.ORANGE
+    const val SKIN_SILVER = Skins.SILVER
+    const val SKIN_BRICK = Skins.BRICK
+    const val SKIN_SWIVEL = Skins.SWIVEL
+    const val SKIN_BLACK = Skins.BLACK
+    const val SKIN_DIGITAL = Skins.DIGITAL
+    const val SKIN_COUNT = 6
 
+    private const val KEY_ONBOARDING_DONE = "onboarding_done"
     private const val KEY_PHOTO_ENABLED = "photo_enabled"
     private const val KEY_BRIGHTNESS = "photo_brightness"
     private const val KEY_DARKEN = "photo_darken"
     private const val KEY_LAUNCHER_HIDDEN = "launcher_hidden"
+    private const val KEY_LAST_MEDIA_PACKAGE = "last_media_package"
+
+    /** Last app seen owning a media session, so the LCD can reopen it. */
+    fun lastMediaPackage(context: Context): String? =
+        context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+            .getString(KEY_LAST_MEDIA_PACKAGE, null)
+
+    fun setLastMediaPackage(context: Context, packageName: String?) {
+        if (packageName.isNullOrBlank()) return
+        val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+        if (prefs.getString(KEY_LAST_MEDIA_PACKAGE, null) == packageName) return
+        prefs.edit().putString(KEY_LAST_MEDIA_PACKAGE, packageName).apply()
+    }
 
     fun getSkin(context: Context, appWidgetId: Int): Int {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
@@ -41,6 +54,16 @@ object WidgetPrefs {
             .edit()
             .remove(KEY_SKIN + appWidgetId)
             .apply()
+    }
+
+    // --------------------------------------------------------------- onboarding
+
+    /** False only until the user closes the notification-access explanation. */
+    fun isOnboardingDone(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_ONBOARDING_DONE, false)
+
+    fun setOnboardingDone(context: Context, done: Boolean) {
+        prefs(context).edit().putBoolean(KEY_ONBOARDING_DONE, done).apply()
     }
 
     // ------------------------------------------------------------------ photo

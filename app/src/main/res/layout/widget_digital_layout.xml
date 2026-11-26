@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Digital MP3 · 4x1: exact artwork supplied by the user.
+     Body crop 1278 x 415 px, drawn at 237 x 77 dp (same aspect).
+     The LCD text and the key hitboxes use the positions measured on the
+     artwork, converted with scale 0.18545 dp per artwork pixel. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <FrameLayout
+        android:id="@+id/device"
+        android:layout_width="237dp"
+        android:layout_height="77dp"
+        android:layout_gravity="center">
+
+        <ImageView
+            android:id="@+id/body"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:src="@drawable/skin_digital_body" />
+
+        <!-- Optional photo, already clipped to the metal shell in
+             PhotoProcessor: never covers the LCD nor the keys. -->
+        <ImageView
+            android:id="@+id/photo"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="@null"
+            android:scaleType="fitXY"
+            android:visibility="gone" />
+
+        <!-- Fluorescent orange backlight of the glass (same bounds measured on
+             the artwork as the off overlay). Under the text. -->
+        <FrameLayout
+            android:id="@+id/lcd_on"
+            android:layout_width="75.2dp"
+            android:layout_height="18.9dp"
+            android:layout_marginStart="73.0dp"
+            android:layout_marginTop="18.9dp"
+            android:background="@drawable/lcd_digital_glow" />
+
+        <LinearLayout
+            android:id="@+id/lcd1"
+            android:layout_width="64dp"
+            android:layout_height="14.5dp"
+            android:layout_marginStart="78.8dp"
+            android:layout_marginTop="20.4dp"
+            android:orientation="vertical"
+            android:gravity="center_vertical|start"
+            android:paddingStart="3.2dp"
+            android:paddingEnd="3.2dp">
+
+            <TextView
+                android:id="@+id/txt_artist"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/vt323"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.01"
+                android:maxLines="1"
+                android:text="@string/lcd_no_disc"
+                android:textColor="#3A1A05"
+                android:textSize="3.2dp" />
+
+            <TextView
+                android:id="@+id/txt_title"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="@font/vt323"
+                android:includeFontPadding="false"
+                android:letterSpacing="0.01"
+                android:maxLines="1"
+                android:text="@string/lcd_no_disc"
+                android:textColor="#3A1A05"
+                android:textSize="4.3dp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Chronometer
+                    android:id="@+id/chrono"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/vt323"
+                    android:format="%s"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.01"
+                    android:textColor="#3A1A05"
+                    android:textSize="3.2dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/txt_total"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="1.5dp"
+                    android:fontFamily="@font/vt323"
+                    android:includeFontPadding="false"
+                    android:letterSpacing="0.01"
+                    android:text="/ --:--"
+                    android:textColor="#3A1A05"
+                    android:textSize="3.2dp"
+                    android:visibility="gone" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Bottom keys measured on the artwork: the left rocker is
+             x 296..424 px and the right one x 537..723 px. The boxes are
+             taller than the keys so they are comfortable to hit; the flash
+             child stays on the visible key itself. -->
+        <FrameLayout
+            android:id="@+id/btn_prev"
+            android:layout_width="26dp"
+            android:layout_height="20.5dp"
+            android:layout_marginStart="53.5dp"
+            android:layout_marginTop="55dp"
+            android:contentDescription="@string/cd_prev">
+
+            <FrameLayout
+                android:id="@+id/flash_prev"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="1.5dp"
+                android:background="@drawable/press_flash"
+                android:visibility="gone" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/btn_play"
+            android:layout_width="29.7dp"
+            android:layout_height="29.7dp"
+            android:layout_marginStart="21.3dp"
+            android:layout_marginTop="12.1dp"
+            android:contentDescription="@string/cd_play_pause">
+
+            <FrameLayout
+                android:id="@+id/flash_play"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/press_flash_round"
+                android:visibility="gone" />
+        </FrameLayout>
+        <FrameLayout
+            android:id="@+id/btn_next"
+            android:layout_width="37dp"
+            android:layout_height="20.5dp"
+            android:layout_marginStart="98.5dp"
+            android:layout_marginTop="55dp"
+            android:contentDescription="@string/cd_next">
+
+            <FrameLayout
+                android:id="@+id/flash_next"
+                android:layout_width="match_parent"
+                android:layout_height="12dp"
+                android:layout_gravity="bottom"
+                android:layout_marginBottom="1.5dp"
+                android:background="@drawable/press_flash"
+                android:visibility="gone" />
+        </FrameLayout>
+    </FrameLayout>
+</FrameLayout>

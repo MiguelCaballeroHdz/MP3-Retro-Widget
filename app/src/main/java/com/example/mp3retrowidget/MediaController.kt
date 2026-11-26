@@ -8,6 +8,7 @@ import android.media.session.MediaSessionManager
 import android.media.session.PlaybackState
 import android.os.Handler
 import android.os.Looper
+import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
 import android.media.session.MediaController as SystemMediaController
@@ -113,7 +114,9 @@ class MediaController private constructor(private val appContext: Context) {
         val manager =
             appContext.getSystemService(Context.MEDIA_SESSION_SERVICE) as? MediaSessionManager
         if (manager == null) {
+            val hadTrack = session != null || metadata != null || playbackState != null
             detach()
+            if (hadTrack) notifyWidgets()
             return
         }
 
@@ -122,12 +125,16 @@ class MediaController private constructor(private val appContext: Context) {
         val listener = ComponentName(appContext, MediaNotificationListener::class.java)
         val sessions: List<SystemMediaController>? = try {
             manager.getActiveSessions(listener)
-        } catch (e: SecurityException) {
-            null // notification access not granted yet
+        } catch (e: Exception) {
+            // SecurityException when notification access is off, and a few ROMs
+            // throw IllegalStateException while the listener is not bound yet.
+            null
         }
 
         if (sessions.isNullOrEmpty()) {
+            val hadTrack = session != null || metadata != null || playbackState != null
             detach()
+            if (hadTrack) notifyWidgets()
             return
         }
 
@@ -135,11 +142,19 @@ class MediaController private constructor(private val appContext: Context) {
             it.playbackState?.state == PlaybackState.STATE_PLAYING
         } ?: sessions.first()
 
+        WidgetPrefs.setLastMediaPackage(appContext, active.packageName)
+
         if (active.sessionToken == session?.sessionToken) {
             // Same session: just sync cached values, do not re-register.
+            val previousTitle = title
+            val previousArtist = artist
+            val previousPlaying = isPlaying
             metadata = active.metadata ?: metadata
             playbackState = active.playbackState ?: playbackState
             if (isPlaying) startTicker() else stopTicker()
+            if (previousPlaying != isPlaying || previousTitle != title || previousArtist != artist) {
+                notifyWidgets()
+            }
             return
         }
 
@@ -149,6 +164,7 @@ class MediaController private constructor(private val appContext: Context) {
             active.registerCallback(sessionCallback, handler)
         } catch (e: Exception) {
             session = null
+            notifyWidgets()
             return
         }
         metadata = active.metadata
@@ -227,7 +243,7 @@ class MediaController private constructor(private val appContext: Context) {
             try {
                 controller.transportControls.sendCustomAction(custom, null)
                 Log.d("MP3Retro", "shuffle via custom action: ${custom.name}")
-                showHint("ALEATORIO")
+                showHint(appContext.getString(R.string.lcd_shuffle_on))
                 refreshSoon()
                 return true
             } catch (e: Exception) {
@@ -238,7 +254,11 @@ class MediaController private constructor(private val appContext: Context) {
         val fired = MediaNotificationListener.triggerShuffleAction()
         Log.d("MP3Retro", "shuffle via notification action: $fired")
         shuffleOn = if (fired) !shuffleOn else shuffleOn
-        showHint(if (fired) "ALEATORIO" else "SHUFFLE N/D")
+        showHint(
+            appContext.getString(
+                if (fired) R.string.lcd_shuffle_on else R.string.lcd_shuffle_unavailable
+            )
+        )
         refreshSoon()
         return fired
     }
@@ -282,7 +302,20 @@ class MediaController private constructor(private val appContext: Context) {
 
     /** Elapsed time of the current track in milliseconds. */
     val positionMs: Long
-        get() = playbackState?.position?.coerceAtLeast(0L) ?: 0L
+        get() {
+            val state = playbackState ?: return 0L
+            val base = state.position.coerceAtLeast(0L)
+            if (state.state != PlaybackState.STATE_PLAYING) return base
+
+            // PlaybackState.position is a snapshot taken at lastPositionUpdateTime.
+            // Extrapolate it, otherwise every repaint rebases the widget chronometer
+            // to a value that is seconds behind and the time visibly jumps back.
+            val updated = state.lastPositionUpdateTime
+            if (updated <= 0L) return base
+            val drift = SystemClock.elapsedRealtime() - updated
+            if (drift <= 0L) return base
+            return base + (drift * state.playbackSpeed).toLong()
+        }
 
     /** Total length of the current track in milliseconds (0 when unknown). */
     val durationMs: Long

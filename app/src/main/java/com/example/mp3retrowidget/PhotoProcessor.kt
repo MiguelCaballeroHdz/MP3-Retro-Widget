@@ -8,11 +8,9 @@ import android.graphics.Color
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
-import android.graphics.Path
 import android.graphics.PorterDuff
 import android.graphics.PorterDuffXfermode
 import android.graphics.Rect
-import android.graphics.RectF
 import java.io.File
 import java.io.FileOutputStream
 import kotlin.math.max
@@ -22,8 +20,8 @@ import kotlin.math.sqrt
 /**
  * Turns the picture the user cropped into the bitmap that is painted on the
  * widget body: centre-cropped to the widget proportions, brightness / darken
- * applied and clipped to the rounded body silhouette so the screen frame and
- * the keys always stay on top.
+ * applied and clipped by the per-skin photo mask, so the LCD, the keys and the
+ * printed labels always stay on top of the photo.
  */
 object PhotoProcessor {
 
@@ -31,9 +29,6 @@ object PhotoProcessor {
 
     /** Opaque pixels budget: 150k px ARGB is ~600 KB, safe for a RemoteViews. */
     private const val TARGET_AREA = 150_000f
-
-    /** Body corner radius (dp) per skin, must match the body drawables. */
-    private val cornerRadii = floatArrayOf(30f, 10f, 18f, 14f, 16f, 9f, 12f)
 
     private var cache: Bitmap? = null
     private var cacheKey: String? = null
@@ -58,43 +53,66 @@ object PhotoProcessor {
     }
 
     fun invalidate() {
+        val previous = cache
         cache = null
         cacheKey = null
+        if (previous != null && !previous.isRecycled) previous.recycle()
+    }
+
+    /** Mask bitmap of a skin, cached (they are large PNGs). */
+    private var maskCache: Bitmap? = null
+    private var maskCacheRes: Int = 0
+
+    private fun mask(context: Context, spec: SkinSpec): Bitmap? {
+        if (maskCache != null && maskCacheRes == spec.maskRes) return maskCache
+        val decoded = try {
+            BitmapFactory.decodeResource(context.resources, spec.maskRes)
+        } catch (e: Throwable) {
+            null
+        } ?: return null
+        maskCache?.recycle()
+        maskCache = decoded
+        maskCacheRes = spec.maskRes
+        return decoded
     }
 
     /**
      * Bitmap ready to be handed to RemoteViews, or null when there is no photo.
-     * [widthDp] is the real widget width so the corner radius is not distorted.
+     * [widthDp] is the real widget width so the mask keeps its proportions.
      */
-    fun render(context: Context, skin: Int, widthDp: Int): Bitmap? {
+    fun render(context: Context, spec: SkinSpec, widthDp: Int): Bitmap? {
         val file = sourceFile(context)
         if (!file.exists()) return null
 
         val brightness = WidgetPrefs.photoBrightness(context)
         val darken = WidgetPrefs.photoDarken(context)
-        val key = "${file.lastModified()}|$skin|$brightness|$darken|$widthDp"
-        cache?.let { if (key == cacheKey) return it }
+        val key = "${file.lastModified()}|${spec.id}|$brightness|$darken|$widthDp"
+        cache?.let { cached ->
+            if (key == cacheKey && !cached.isRecycled) return cached
+        }
 
-        val bitmap = if (skin == WidgetPrefs.SKIN_ORANGE) {
-            buildOrange(context, file, brightness, darken, widthDp)
-        } else {
-            build(file, skin, brightness, darken, widthDp)
-        } ?: return null
+        val bitmap = build(context, spec, file, brightness, darken, widthDp) ?: return null
+        val previous = cache
         cache = bitmap
         cacheKey = key
+        if (previous != null && previous !== bitmap && !previous.isRecycled) {
+            previous.recycle()
+        }
         return bitmap
     }
 
     private fun build(
+        context: Context,
+        spec: SkinSpec,
         file: File,
-        skin: Int,
         brightness: Int,
         darken: Int,
         widthDp: Int
     ): Bitmap? {
         val source = decode(file) ?: return null
 
-        val aspect = 110f / 250f
+        // The mask has the exact aspect of the artwork, so the photo does too.
+        val aspect = spec.artW.toFloat() / spec.artH.toFloat()
         var width = sqrt(TARGET_AREA * aspect)
         var height = width / aspect
 
@@ -111,82 +129,28 @@ object PhotoProcessor {
         val output = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
         val canvas = Canvas(output)
 
-        val radiusDp = cornerRadii.getOrElse(skin) { 18f }
-        val radiusPx = radiusDp * outW / max(widthDp, 90).toFloat()
-        val inset = outW * 0.004f
-        val rect = RectF(inset, inset, outW - inset, outH - inset)
-        val path = Path().apply { addRoundRect(rect, radiusPx, radiusPx, Path.Direction.CW) }
-
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        val scale = 0.45f + (brightness.coerceIn(0, 100) / 100f) * 1.1f
-        val matrix = ColorMatrix().apply { setScale(scale, scale, scale, 1f) }
-        paint.colorFilter = ColorMatrixColorFilter(matrix)
-
-        canvas.save()
-        canvas.clipPath(path)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            colorFilter = ColorMatrixColorFilter(brightnessMatrix(brightness))
+        }
         canvas.drawBitmap(source, centreCrop(source, outW, outH), Rect(0, 0, outW, outH), paint)
 
         if (darken > 0) {
-            val alpha = (darken.coerceIn(0, 100) * 2.4f).toInt().coerceIn(0, 245)
-            canvas.drawColor(Color.argb(alpha, 0, 0, 0))
-        }
-        canvas.restore()
-
-        source.recycle()
-        return output
-    }
-
-    /**
-     * ORANGE skin: the photo is clipped to the orange shell of the exact
-     * artwork, so the silver faceplate, the LCD and the three keys remain the
-     * original photo.
-     */
-    private fun buildOrange(
-        context: Context,
-        file: File,
-        brightness: Int,
-        darken: Int,
-        widthDp: Int
-    ): Bitmap? {
-        val source = decode(file) ?: return null
-
-        val aspect = 834f / 1576f
-        var width = sqrt(TARGET_AREA * aspect)
-        var height = width / aspect
-
-        val widgetPx = max(widthDp, 90) * 3f
-        if (width > widgetPx) {
-            width = widgetPx
-            height = width / aspect
+            canvas.drawColor(Color.argb(darkenAlpha(darken), 0, 0, 0))
         }
 
-        val outW = max(width.toInt(), 64)
-        val outH = max(height.toInt(), 64)
-
-        val output = Bitmap.createBitmap(outW, outH, Bitmap.Config.ARGB_8888)
-        val canvas = Canvas(output)
-
-        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
-        val scale = 0.45f + (brightness.coerceIn(0, 100) / 100f) * 1.1f
-        val matrix = ColorMatrix().apply { setScale(scale, scale, scale, 1f) }
-        paint.colorFilter = ColorMatrixColorFilter(matrix)
-        canvas.drawBitmap(source, centreCrop(source, outW, outH), Rect(0, 0, outW, outH), paint)
-
-        if (darken > 0) {
-            val alpha = (darken.coerceIn(0, 100) * 2.4f).toInt().coerceIn(0, 245)
-            canvas.drawColor(Color.argb(alpha, 0, 0, 0))
-        }
-
-        // Clip the photo to the orange shell.
-        val mask = BitmapFactory.decodeResource(context.resources, R.drawable.skin_orange_photo_mask)
+        // Clip the photo to the shell: LCD, keys and labels are punched out.
+        val mask = mask(context, spec)
         if (mask != null) {
-            val scaled = Bitmap.createScaledBitmap(mask, outW, outH, true)
+            val scaled = if (mask.width == outW && mask.height == outH) {
+                mask
+            } else {
+                Bitmap.createScaledBitmap(mask, outW, outH, true)
+            }
             val maskPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
                 xfermode = PorterDuffXfermode(PorterDuff.Mode.DST_IN)
             }
             canvas.drawBitmap(scaled, 0f, 0f, maskPaint)
             if (scaled !== mask) scaled.recycle()
-            mask.recycle()
         }
 
         source.recycle()
@@ -228,7 +192,7 @@ object PhotoProcessor {
         null
     }
 
-    /** Small 16:9-ish thumbnail for the settings screen. */
+    /** Small thumbnail for the settings screen, with the same brightness and darken. */
     fun preview(context: Context, maxSize: Int): Bitmap? {
         val source = decode(sourceFile(context)) ?: return null
         val scale = min(maxSize.toFloat() / source.width, maxSize.toFloat() / source.height)
@@ -236,6 +200,28 @@ object PhotoProcessor {
         val h = max((source.height * scale).toInt(), 1)
         val scaled = Bitmap.createScaledBitmap(source, w, h, true)
         if (scaled !== source) source.recycle()
-        return scaled
+
+        val brightness = WidgetPrefs.photoBrightness(context)
+        val darken = WidgetPrefs.photoDarken(context)
+        if (brightness == 50 && darken == 0) return scaled
+
+        val out = Bitmap.createBitmap(w, h, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(out)
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply {
+            colorFilter = ColorMatrixColorFilter(brightnessMatrix(brightness))
+        }
+        canvas.drawBitmap(scaled, 0f, 0f, paint)
+        if (darken > 0) canvas.drawColor(Color.argb(darkenAlpha(darken), 0, 0, 0))
+        if (!scaled.isRecycled) scaled.recycle()
+        return out
     }
+
+    /** 50 leaves the photo untouched; 0 is darker and 100 is brighter. */
+    private fun brightnessMatrix(brightness: Int): ColorMatrix {
+        val scale = 0.45f + (brightness.coerceIn(0, 100) / 100f) * 1.1f
+        return ColorMatrix().apply { setScale(scale, scale, scale, 1f) }
+    }
+
+    private fun darkenAlpha(darken: Int): Int =
+        (darken.coerceIn(0, 100) * 2.4f).toInt().coerceIn(0, 245)
 }

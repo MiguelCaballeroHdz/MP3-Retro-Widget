@@ -21,27 +21,36 @@ class OpenMusicActivity : Activity() {
 
         var launched = false
         val mediaPackage = controller.packageName
-        if (mediaPackage != null) {
-            val launchIntent = packageManager.getLaunchIntentForPackage(mediaPackage)
-            if (launchIntent != null) {
-                launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                try {
-                    startActivity(launchIntent)
-                    launched = true
-                } catch (e: Exception) {
-                    launched = false
-                }
+            ?: WidgetPrefs.lastMediaPackage(this)
+        if (mediaPackage == null) {
+            finish()
+            return
+        }
+
+        // 1) Its normal launcher entry, i.e. what tapping the app icon does
+        //    (visible thanks to <queries>).
+        val launchIntent = packageManager.getLaunchIntentForPackage(mediaPackage)
+        if (launchIntent != null) {
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            try {
+                startActivity(launchIntent)
+                launched = true
+            } catch (e: Exception) {
+                android.util.Log.w("MP3OpenMusic", "start failed", e)
             }
         }
 
+        // 2) Ask the system for the music entry point of that exact package.
+        //    setPackage() works even without package visibility.
         if (!launched) {
-            val fallback = Intent(Intent.ACTION_MAIN)
+            val musicIntent = Intent(Intent.ACTION_MAIN)
                 .addCategory(Intent.CATEGORY_APP_MUSIC)
+                .setPackage(mediaPackage)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             try {
-                startActivity(fallback)
+                startActivity(musicIntent)
             } catch (e: Exception) {
-                // No music app installed: nothing to open.
+                // The app has no music entry point: nothing to open.
             }
         }
 

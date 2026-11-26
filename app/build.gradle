@@ -3,21 +3,47 @@ plugins {
     id 'org.jetbrains.kotlin.android'
 }
 
+// The upload keystore lives outside the repo. Without it (fresh clone, CI)
+// the release build falls back to the debug key so it still compiles.
+def keystorePropsFile = rootProject.file('keystore.properties')
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystorePropsFile.withInputStream { keystoreProps.load(it) }
+}
+
 android {
+    // Code package: also the namespace used by the manifest and the alias.
     namespace 'com.example.mp3retrowidget'
-    compileSdk 34
+    compileSdk 35
 
     defaultConfig {
-        applicationId "com.example.mp3retrowidget"
+        // Permanent Play identity. The namespace above can keep its old value.
+        applicationId "com.miguelcaballero.mp3retro"
         minSdk 21
-        targetSdk 34
-        versionCode 1
-        versionName "1.0"
+        targetSdk 36
+        versionCode 9
+        versionName "1.0.8"
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile rootProject.file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
     }
 
     buildTypes {
         release {
             minifyEnabled false
+            signingConfig keystorePropsFile.exists() ? signingConfigs.release : signingConfigs.debug
+        }
+        debug {
+            // Separate package so a debug build can live next to the signed one.
+            applicationIdSuffix ".debug"
         }
     }
 

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BRICK: lit LCD glass. Fluorescent green backlight, with a soft vertical
+     falloff to read as a real transmissive panel. Drawn under the text, so the
+     dark LCD characters stay crisp. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#A6FF6B"
+        android:centerColor="#8FF250"
+        android:endColor="#78DF3A" />
+    <corners android:radius="5dp" />
+</shape>

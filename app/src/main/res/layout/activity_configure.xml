@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Shown when one of the six skins is dropped on the home screen. The skin is
+     already fixed by the provider the user picked, so this screen only shows
+     the exact artwork and the photo / notification options. -->
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="#0E0E10"
-    android:fillViewport="true">
+    android:fillViewport="true"
+    android:fitsSystemWindows="true">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -20,6 +24,7 @@
             android:textStyle="bold" />
 
         <TextView
+            android:id="@+id/txtSkinName"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
@@ -27,97 +32,26 @@
             android:textColor="#8C919B"
             android:textSize="12sp" />
 
-        <!-- live preview of the selected skin -->
+        <!-- Live preview of the exact artwork of this skin. -->
         <FrameLayout
-            android:layout_width="64dp"
-            android:layout_height="140dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginTop="14dp">
+            android:layout_width="match_parent"
+            android:layout_height="118dp"
+            android:layout_marginTop="14dp"
+            android:background="#17181C">
 
             <ImageView
                 android:id="@+id/imgSkinPreview"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
-                android:background="@drawable/body_oval"
-                android:contentDescription="@null" />
-
-            <ImageView
-                android:id="@+id/imgSkinScreen"
-                android:layout_width="46dp"
-                android:layout_height="58dp"
-                android:layout_gravity="center_horizontal|top"
-                android:layout_marginTop="16dp"
-                android:background="@drawable/lcd_oval"
-                android:contentDescription="@null" />
+                android:layout_margin="10dp"
+                android:contentDescription="@null"
+                android:scaleType="fitCenter" />
         </FrameLayout>
-
-        <RadioGroup
-            android:id="@+id/skinGroup"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="14dp"
-            android:orientation="vertical">
-
-            <RadioButton
-                android:id="@+id/skin0"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_oval"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-
-            <RadioButton
-                android:id="@+id/skin1"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_brick"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-
-            <RadioButton
-                android:id="@+id/skin2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_swivel_white"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-
-            <RadioButton
-                android:id="@+id/skin3"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_black2008"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-
-            <RadioButton
-                android:id="@+id/skin4"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_swivel_orange"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-
-            <RadioButton
-                android:id="@+id/skin5"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_slider"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-
-            <RadioButton
-                android:id="@+id/skin6"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/skin_flip"
-                android:textColor="#E6E6E6"
-                android:textSize="13sp" />
-        </RadioGroup>
 
         <!-- ================= PHOTO ================= -->
         <TextView
             style="@style/SettingsHeader"
+            android:layout_marginTop="18dp"
             android:text="@string/photo_title" />
 
         <Button
@@ -192,13 +126,13 @@
         <!-- ================= NOTIFICATIONS ================= -->
         <TextView
             style="@style/SettingsHeader"
-            android:text="@string/notifications_button" />
+            android:text="@string/notification_access_title" />
 
         <Button
             android:id="@+id/btnNotifications"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/notifications_button" />
+            android:text="@string/notification_access_open_missing" />
 
         <TextView
             android:id="@+id/txtNotificationStatus"
@@ -208,6 +142,14 @@
             android:text="@string/notifications_missing"
             android:textColor="#FFCC80"
             android:textSize="12sp" />
+
+        <Button
+            android:id="@+id/btnWhyAccess"
+            style="?android:attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/notification_access_why_button"
+            android:textColor="#FFB74D" />
 
         <!-- ================= ACTIONS ================= -->
         <Button

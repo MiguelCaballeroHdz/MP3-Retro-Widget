@@ -29,4 +29,19 @@
         <item name="android:textSize">12sp</item>
         <item name="android:textStyle">bold</item>
     </style>
+
+    <!-- Onboarding blocks -->
+    <style name="OnboardingHeader" parent="SettingsHeader">
+        <item name="android:layout_marginTop">22dp</item>
+        <item name="android:layout_marginBottom">6dp</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="OnboardingBody">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:lineSpacingExtra">3dp</item>
+        <item name="android:textColor">#C7CAD1</item>
+        <item name="android:textSize">13sp</item>
+    </style>
 </resources>

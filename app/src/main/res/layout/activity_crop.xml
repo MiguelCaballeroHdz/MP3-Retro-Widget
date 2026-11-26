@@ -2,7 +2,8 @@
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0B0D">
+    android:background="#0B0B0D"
+    android:fitsSystemWindows="true">
 
     <com.example.mp3retrowidget.CropView
         android:id="@+id/cropView"

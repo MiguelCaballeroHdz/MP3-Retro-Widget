@@ -1,27 +1,38 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
-    <!-- These are declared so the app can be granted media control on ROMs that
-         expose them; on stock Android they are simply ignored. -->
-    <uses-permission android:name="android.permission.BIND_APPWIDGET" />
-    <uses-permission android:name="android.permission.MEDIA_CONTENT_CONTROL" />
-    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
-    <uses-permission
-        android:name="android.permission.READ_EXTERNAL_STORAGE"
-        android:maxSdkVersion="32" />
+    <!-- Short pulse on every widget key press. Normal permission, granted at
+         install time, so it never interrupts the user. -->
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Lets the widget open the app that owns the media session. Without this
+         query, getLaunchIntentForPackage() returns null on Android 11+ and the
+         LCD tap falls back to the generic "complete action using" chooser. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_MUSIC" />
+        </intent>
+    </queries>
 
     <application
         android:allowBackup="true"
-        android:icon="@drawable/ic_launcher"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
         android:label="@string/app_name"
         android:supportsRtl="true"
         android:theme="@style/Theme.MP3Retro">
 
-        <!-- Widget provider -->
+        <!-- The six skins: one provider each, so every one keeps its own
+             fixed footprint in the launcher's widget picker. -->
         <receiver
-            android:name=".MP3WidgetProvider"
+            android:name=".OrangeWidgetProvider"
             android:exported="true"
-            android:label="@string/app_name">
+            android:label="@string/widget_orange">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
@@ -29,13 +40,83 @@
 
             <meta-data
                 android:name="android.appwidget.provider"
-                android:resource="@xml/widget_provider_info" />
+                android:resource="@xml/widget_orange_info" />
         </receiver>
 
-        <!-- Skin selector + photo, shown when the widget is placed and when the
-             user long-presses the widget and taps "Ajustes". -->
+        <receiver
+            android:name=".SilverWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_silver">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_silver_info" />
+        </receiver>
+
+        <receiver
+            android:name=".BrickWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_brick">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_brick_info" />
+        </receiver>
+
+        <receiver
+            android:name=".SwivelWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_swivel">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_swivel_info" />
+        </receiver>
+
+        <receiver
+            android:name=".BlackWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_black">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_black_info" />
+        </receiver>
+
+        <receiver
+            android:name=".DigitalWidgetProvider"
+            android:exported="true"
+            android:label="@string/widget_digital">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_digital_info" />
+        </receiver>
+
+        <!-- Configure screen, shown when a skin is placed and when the user
+             long-presses the widget and taps "Ajustes". -->
         <activity
-            android:name=".WidgetConfigureActivity"
+            android:name=".OrangeConfigureActivity"
             android:exported="true"
             android:taskAffinity=""
             android:theme="@style/Theme.MP3Retro.NoTitleBar">
@@ -44,11 +125,67 @@
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".SilverConfigureActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MP3Retro.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BrickConfigureActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MP3Retro.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".SwivelConfigureActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MP3Retro.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".BlackConfigureActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MP3Retro.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".DigitalConfigureActivity"
+            android:exported="true"
+            android:taskAffinity=""
+            android:theme="@style/Theme.MP3Retro.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
+            </intent-filter>
+        </activity>
+
+        <!-- First-run prominent disclosure for the notification access. -->
+        <activity
+            android:name=".NotificationOnboardingActivity"
+            android:exported="false"
+            android:theme="@style/Theme.MP3Retro.NoTitleBar" />
+
         <!-- Settings. Not a launcher entry itself: the alias below is, so it can
              be disabled to hide the app from the drawer. -->
         <activity
             android:name=".MainActivity"
-            android:exported="true"
+            android:exported="false"
             android:label="@string/app_name" />
 
         <!-- Launcher entry (enabled/disabled by the "Ocultar app del cajón" switch) -->
@@ -56,7 +193,8 @@
             android:name=".LauncherAlias"
             android:enabled="true"
             android:exported="true"
-            android:icon="@drawable/ic_launcher"
+            android:icon="@mipmap/ic_launcher"
+            android:roundIcon="@mipmap/ic_launcher_round"
             android:label="@string/app_name"
             android:targetActivity=".MainActivity">
             <intent-filter>
@@ -64,6 +202,14 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity-alias>
+
+        <!-- Hidden preview harness: binds the six skins to a local
+             AppWidgetHost so their real RemoteViews can be checked with adb. -->
+        <activity
+            android:name=".WidgetPreviewActivity"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:theme="@style/Theme.MP3Retro.NoTitleBar" />
 
         <!-- Photo cropper -->
         <activity

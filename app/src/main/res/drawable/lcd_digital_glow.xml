@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DIGITAL: lit LCD glass. Fluorescent orange backlight with a soft vertical
+     falloff; drawn under the text so the dark LCD characters stay crisp. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:startColor="#FFB347"
+        android:centerColor="#FF9A2E"
+        android:endColor="#FF7E12" />
+    <corners android:radius="1dp" />
+</shape>

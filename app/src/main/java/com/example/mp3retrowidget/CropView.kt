@@ -24,7 +24,8 @@ class CropView @JvmOverloads constructor(
     defStyle: Int = 0
 ) : View(context, attrs, defStyle) {
 
-    private val aspect = 110f / 250f
+    /** Width / height of the crop frame, set by the skin being configured. */
+    private var aspect = 110f / 250f
 
     private var bitmap: Bitmap? = null
 
@@ -76,6 +77,17 @@ class CropView @JvmOverloads constructor(
         bitmap = source
         resetTransform()
         invalidate()
+    }
+
+    /** Crop frame proportions, matching the skin artwork. */
+    fun setAspect(width: Int, height: Int) {
+        if (width <= 0 || height <= 0) return
+        aspect = width.toFloat() / height.toFloat()
+        if (this.width > 0 && this.height > 0) {
+            updateCrop(this.width, this.height)
+            resetTransform()
+            invalidate()
+        }
     }
 
     fun hasBitmap(): Boolean = bitmap != null
@@ -201,18 +213,22 @@ class CropView @JvmOverloads constructor(
         val right = floor(max(points[0], points[2])).toInt().coerceIn(left + 1, bmp.width)
         val bottom = floor(max(points[1], points[3])).toInt().coerceIn(top + 1, bmp.height)
 
-        val cropped = Bitmap.createBitmap(bmp, left, top, right - left, bottom - top)
-        if (cropped.width <= maxWidth) return cropped
-
-        val ratio = maxWidth.toFloat() / cropped.width
-        val scaled = Bitmap.createScaledBitmap(
-            cropped,
-            maxWidth,
-            max(1, (cropped.height * ratio).toInt()),
-            true
-        )
-        if (scaled !== cropped) cropped.recycle()
-        return scaled
+        val subset = Bitmap.createBitmap(bmp, left, top, right - left, bottom - top)
+        val result = if (subset.width <= maxWidth) {
+            // createBitmap can return the source itself or share its pixels.
+            // The caller recycles the result, so it has to be an independent copy.
+            subset.copy(Bitmap.Config.ARGB_8888, false)
+        } else {
+            val ratio = maxWidth.toFloat() / subset.width
+            Bitmap.createScaledBitmap(
+                subset,
+                maxWidth,
+                max(1, (subset.height * ratio).toInt()),
+                true
+            )
+        }
+        if (subset !== bmp && subset !== result && !subset.isRecycled) subset.recycle()
+        return result
     }
 
     private fun dp(value: Float): Float = value * resources.displayMetrics.density

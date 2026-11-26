@@ -14,8 +14,8 @@
     <!-- The artwork keeps its own aspect ratio: 834 x 1576. -->
     <FrameLayout
         android:id="@+id/orange_device"
-        android:layout_width="108dp"
-        android:layout_height="204dp"
+        android:layout_width="153dp"
+        android:layout_height="289dp"
         android:layout_gravity="center">
 
         <ImageView
@@ -37,21 +37,24 @@
             android:visibility="gone" />
 
         <!-- ======================= LCD ======================= -->
+        <!-- Bounds = the full orange glass measured on the artwork
+             (x 133..579, y 229..775 in the 720 x 1361 asset), so the
+             dark "off" overlay also reaches the bezel edge. -->
         <FrameLayout
             android:id="@+id/orange_lcd"
-            android:layout_width="66.5dp"
-            android:layout_height="81.5dp"
+            android:layout_width="94.8dp"
+            android:layout_height="116dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="20.1dp"
-            android:layout_marginTop="34.4dp"
+            android:layout_marginStart="28.3dp"
+            android:layout_marginTop="48.7dp"
             android:background="@drawable/lcd_orange_dynamic">
 
             <ImageView
                 android:id="@+id/orange_note"
-                android:layout_width="18.6dp"
-                android:layout_height="26.8dp"
+                android:layout_width="26.4dp"
+                android:layout_height="38dp"
                 android:layout_gravity="top|center_horizontal"
-                android:layout_marginTop="19.9dp"
+                android:layout_marginTop="28.2dp"
                 android:contentDescription="@null"
                 android:scaleType="fitCenter"
                 android:src="@drawable/skin_orange_note" />
@@ -59,27 +62,27 @@
             <TextView
                 android:id="@+id/orange_title"
                 android:layout_width="match_parent"
-                android:layout_height="12dp"
+                android:layout_height="17dp"
                 android:layout_gravity="top"
-                android:layout_marginTop="52.5dp"
+                android:layout_marginTop="74.4dp"
                 android:ellipsize="end"
                 android:fontFamily="sans-serif-light"
                 android:gravity="center"
                 android:includeFontPadding="false"
                 android:maxLines="1"
-                android:paddingStart="3dp"
-                android:paddingEnd="3dp"
+                android:paddingStart="4.2dp"
+                android:paddingEnd="4.2dp"
                 android:text="@string/lcd_no_disc"
                 android:textColor="#E9F1F3"
-                android:textSize="7dp" />
+                android:textSize="9.9dp" />
 
             <ProgressBar
                 android:id="@+id/orange_progress"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="match_parent"
-                android:layout_height="2dp"
+                android:layout_height="2.8dp"
                 android:layout_gravity="top"
-                android:layout_marginTop="68.4dp"
+                android:layout_marginTop="96.9dp"
                 android:indeterminate="false"
                 android:max="1000"
                 android:progress="0"
@@ -87,11 +90,11 @@
 
             <RelativeLayout
                 android:layout_width="match_parent"
-                android:layout_height="10dp"
+                android:layout_height="14.2dp"
                 android:layout_gravity="top"
-                android:layout_marginTop="71.2dp"
-                android:paddingStart="2.2dp"
-                android:paddingEnd="2.2dp">
+                android:layout_marginTop="100.9dp"
+                android:paddingStart="3.1dp"
+                android:paddingEnd="3.1dp">
 
                 <Chronometer
                     android:id="@+id/orange_chrono"
@@ -103,7 +106,7 @@
                     android:format="%s"
                     android:includeFontPadding="false"
                     android:textColor="#DFE9EA"
-                    android:textSize="5.5dp"
+                    android:textSize="7.8dp"
                     android:visibility="gone" />
 
                 <TextView
@@ -116,7 +119,7 @@
                     android:includeFontPadding="false"
                     android:text="0:00"
                     android:textColor="#DFE9EA"
-                    android:textSize="5.5dp"
+                    android:textSize="7.8dp"
                     android:visibility="gone" />
             </RelativeLayout>
         </FrameLayout>
@@ -124,29 +127,53 @@
         <!-- ======================= KEYS ======================= -->
         <FrameLayout
             android:id="@+id/orange_prev"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="36.8dp"
+            android:layout_height="36.8dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="4.9dp"
-            android:layout_marginTop="143.6dp"
-            android:contentDescription="@string/cd_prev" />
+            android:layout_marginStart="6.9dp"
+            android:layout_marginTop="203.4dp"
+            android:contentDescription="@string/cd_prev">
+
+            <FrameLayout
+                android:id="@+id/flash_prev"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/press_flash_round"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <FrameLayout
             android:id="@+id/orange_play"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="56.7dp"
+            android:layout_height="56.7dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="33dp"
-            android:layout_marginTop="141.4dp"
-            android:contentDescription="@string/cd_play_pause" />
+            android:layout_marginStart="46.8dp"
+            android:layout_marginTop="200.3dp"
+            android:contentDescription="@string/cd_play_pause">
+
+            <FrameLayout
+                android:id="@+id/flash_play"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/press_flash_round"
+                android:visibility="gone" />
+        </FrameLayout>
 
         <FrameLayout
             android:id="@+id/orange_next"
-            android:layout_width="26dp"
-            android:layout_height="26dp"
+            android:layout_width="36.8dp"
+            android:layout_height="36.8dp"
             android:layout_gravity="top|start"
-            android:layout_marginStart="77.5dp"
-            android:layout_marginTop="143.6dp"
-            android:contentDescription="@string/cd_next" />
+            android:layout_marginStart="109.8dp"
+            android:layout_marginTop="203.4dp"
+            android:contentDescription="@string/cd_next">
+
+            <FrameLayout
+                android:id="@+id/flash_next"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@drawable/press_flash_round"
+                android:visibility="gone" />
+        </FrameLayout>
     </FrameLayout>
 </FrameLayout>
