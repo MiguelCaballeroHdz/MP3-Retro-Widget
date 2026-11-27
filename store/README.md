@@ -72,7 +72,7 @@ nothing leaves your phone.
 
 **Descripción corta (≤80 caracteres)**
 
-Seis skins de MP3 retro para tu escritorio. Botones reales y LCD siempre encendido.
+Seis skins MP3 retro para tu inicio. Botones reales y LCD siempre encendido.
 
 **Descripción completa**
 
