@@ -107,7 +107,8 @@ música que ya está sonando. Sin cuenta, sin anuncios y sin permiso de red.
 
 ## 7. Before you press publish
 
-- [ ] `docs/privacy-policy.html` served by GitHub Pages and returning 200
+- [x] `docs/privacy-policy.html` served by GitHub Pages and returning 200
+      (`https://miguelcaballerohdz.github.io/MP3-Retro-Widget/privacy-policy.html`)
 - [ ] Privacy policy URL pasted in the listing
 - [ ] Data safety answered `No` for collection and sharing
 - [ ] Content rating questionnaire completed

@@ -31,11 +31,10 @@ Upload 2–8 phone screenshots; the order above works well.
    - Phone screenshots: the six files in `screenshots/`.
 4. Data safety: the app has no INTERNET permission, no analytics and no ads.
    It reads the active media session locally through notification access.
-5. Privacy policy URL: `docs/privacy-policy.html` (English + Spanish) is ready to
-   publish with GitHub Pages from the `main` branch, folder `/docs`. Once Pages is
-   enabled the URL is:
+5. Privacy policy URL: **live** at
    `https://miguelcaballerohdz.github.io/MP3-Retro-Widget/privacy-policy.html`
-   The contact address in the policy and in the store listing is
+   (GitHub Pages, `main` / `/docs`, verified 26 Nov 2026, returns 200 in English
+   and Spanish). The contact address in the policy and in the store listing is
    `miki.de.oz.55@gmail.com`.
 6. Ads declaration: no ads. Content rating: everyone. Target audience: 13+.
 7. Keep `keystore.properties` and the upload `.jks` backed up.
