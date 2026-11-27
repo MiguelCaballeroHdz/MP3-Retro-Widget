@@ -35,8 +35,8 @@ Upload 2–8 phone screenshots; the order above works well.
    publish with GitHub Pages from the `main` branch, folder `/docs`. Once Pages is
    enabled the URL is:
    `https://miguelcaballerohdz.github.io/MP3-Retro-Widget/privacy-policy.html`
-   **Before publishing**, replace the `CONTACT_EMAIL` placeholder in that file with
-   a real support address (Play also requires that address in the store listing).
+   The contact address in the policy and in the store listing is
+   `miki.de.oz.55@gmail.com`.
 6. Ads declaration: no ads. Content rating: everyone. Target audience: 13+.
 7. Keep `keystore.properties` and the upload `.jks` backed up.
 
